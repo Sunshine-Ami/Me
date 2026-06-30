@@ -1,0 +1,545 @@
+/* 思源黑体 — Noto Sans SC 为开源同源字体 */
+:root {
+  --font: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #8a8a8a;
+  --text-light: #b8b8b8;
+  --border: #ebebeb;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger: 0.07s;
+  --wine: #722f37;
+  --wine-glass: rgba(114, 47, 55, 0.14);
+  --wine-border: rgba(114, 47, 55, 0.22);
+  --cursor-size: 2.5rem;
+  --cursor-size-hover: 3rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── 自定义光标 · 酒红毛玻璃 ── */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor.is-active {
+  opacity: 1;
+}
+
+.cursor-glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 50%;
+  background: var(--wine-glass);
+  border: 1px solid var(--wine-border);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 4px 28px rgba(114, 47, 55, 0.08);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.cursor.is-hover .cursor-glass {
+  width: var(--cursor-size-hover);
+  height: var(--cursor-size-hover);
+  background: rgba(114, 47, 55, 0.2);
+  border-color: rgba(114, 47, 55, 0.32);
+}
+
+.cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--wine);
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease);
+}
+
+.cursor.is-hover .cursor-dot {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button,
+  .hero-trigger,
+  .nav-item,
+  .contact-link,
+  .footer-back,
+  .skill-tag {
+    cursor: none;
+  }
+
+  body.is-cursor-fast,
+  body.is-cursor-fast a,
+  body.is-cursor-fast button,
+  body.is-cursor-fast .hero-trigger,
+  body.is-cursor-fast .nav-item,
+  body.is-cursor-fast .contact-link,
+  body.is-cursor-fast .footer-back,
+  body.is-cursor-fast .skill-tag {
+    cursor: default;
+  }
+}
+
+/* ── Hero / 首页 ── */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.hero-inner {
+  text-align: center;
+}
+
+.hero-trigger {
+  display: inline-block;
+  cursor: default;
+  padding: 1.5rem 2rem;
+}
+
+.hero-title {
+  font-weight: 200;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.hero-name {
+  display: block;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 200;
+  color: var(--text);
+  transition: letter-spacing 0.6s var(--ease);
+}
+
+.hero-role {
+  display: block;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.35em;
+  margin-top: 0.75rem;
+  text-transform: uppercase;
+}
+
+.hero-trigger:hover .hero-name {
+  letter-spacing: 0.18em;
+}
+
+/* 下拉目录 */
+
+.hero-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.7s var(--ease),
+    opacity 0.5s var(--ease),
+    margin-top 0.6s var(--ease);
+}
+
+.hero-trigger:hover .hero-nav,
+.hero-trigger:focus-within .hero-nav {
+  max-height: 20rem;
+  opacity: 1;
+  margin-top: 2.5rem;
+}
+
+.nav-item {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.55rem 0;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.5s var(--ease),
+    color 0.3s ease;
+  transition-delay: calc(var(--i) * var(--stagger));
+}
+
+.hero-trigger:hover .nav-item,
+.hero-trigger:focus-within .nav-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(0.12s + var(--i) * var(--stagger));
+}
+
+.nav-item:hover {
+  color: var(--text);
+}
+
+.nav-item::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--text);
+  margin: 0.15rem auto 0;
+  transition: width 0.35s var(--ease);
+}
+
+.nav-item:hover::after {
+  width: 1.5rem;
+}
+
+.hero-hint {
+  position: absolute;
+  bottom: 3rem;
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--text-light);
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.hero:has(.hero-trigger:hover) .hero-hint,
+.hero:has(.hero-trigger:focus-within) .hero-hint {
+  opacity: 0;
+}
+
+/* ── 内容区块 ── */
+
+.content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+.section {
+  padding: 5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-inner {
+  position: relative;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  margin-bottom: 2.5rem;
+  color: var(--text);
+}
+
+.section-body {
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 0.95rem;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+  line-height: 2;
+}
+
+/* 工作经历 */
+
+.timeline-item {
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.timeline-date {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-org {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-desc {
+  line-height: 1.9;
+}
+
+/* 项目 */
+
+.projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project-card {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card:last-child {
+  border-bottom: none;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.project-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease, letter-spacing 0.35s var(--ease);
+}
+
+.project-link:hover {
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.project-more {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.project-more:hover {
+  color: var(--text);
+}
+
+.project-desc {
+  line-height: 1.9;
+}
+
+/* 技能 */
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.skill-tag {
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-tag:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* 联系 */
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.contact-link {
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: var(--text);
+}
+
+.contact-divider {
+  color: var(--text-light);
+  font-size: 0.75rem;
+}
+
+/* ── Footer ── */
+
+.footer {
+  text-align: center;
+  padding: 3rem 2rem 4rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-back {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-back:hover {
+  color: var(--text);
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+}
+
+/* ── 滚动进入动画 ── */
+
+.section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 响应式 ── */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-trigger {
+    padding: 1rem;
+  }
+
+  .content {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .contact-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  body,
+  a,
+  button,
+  .hero-trigger {
+    cursor: auto;
+  }
+}
